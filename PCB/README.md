@@ -13,6 +13,7 @@ Ce dossier contient le projet **KiCad 10** complet (schéma, routage, bibliothè
 - [USB-C](#usb-c)
 - [Interfaces et brochage](#interfaces-et-brochage)
 - [Stack-up et règles de routage](#stack-up-et-règles-de-routage)
+- [Paire différentielle USB : impédance et routage](#paire-différentielle-usb--impédance-et-routage)
 - [Placement et routage](#placement-et-routage)
 - [Intégrité du signal et CEM](#intégrité-du-signal-et-cem)
 - [Schématique](#schématique)
@@ -214,6 +215,54 @@ Règles de conception (classe *Default*) :
 | Isolement (clearance) | 0,2 mm |
 | Vias | Ø 0,6 mm, perçage 0,3 mm (vias traversants uniquement) |
 | Isolement au bord de carte | 0,3 mm |
+| Paire différentielle USB | 0,3 mm / écart 0,25 mm (aucune classe de net dédiée) |
+
+## Paire différentielle USB : impédance et routage
+
+### Ce que demande la norme
+
+Le STM32F405 intègre un contrôleur et un PHY **USB 2.0 OTG Full-Speed** (12 Mbit/s). La note d'application ST AN4879 renvoie à la norme USB 2.0, qui impose sur le circuit imprimé :
+- une **impédance différentielle de 90 Ω ± 15 %**, soit entre **76,5 et 103,5 Ω** ;
+- **45 Ω ± 15 %** pour chaque ligne prise seule.
+
+### Ce qui a été fait réellement
+
+**Je n'ai pas calculé l'impédance de la paire en concevant la carte.** D+ et D− ont été routées en 0,3 mm, comme les autres signaux, avec un écart de 0,25 mm, sans classe de net dédiée ni impédance contrôlée commandée.
+
+J'ai recalculé après coup l'impédance réelle sur le stack-up de la carte (prepreg 0,1 mm, εr = 4,5, cuivre 35 µm), avec un solveur 2D par différences finies sur la section de la ligne. Les valeurs sont cohérentes avec le calculateur de lignes de KiCad, en mode *Coupled Microstrip Line* :
+
+| Grandeur | Requis | FC (W = 0,3 mm, S = 0,25 mm) |
+| :--- | :--- | :--- |
+| Impédance différentielle Z<sub>diff</sub> | 90 Ω ± 15 % | **≈ 67 Ω** (−25 %, **hors tolérance**) |
+| Impédance d'une ligne seule Z<sub>0</sub> | 45 Ω ± 15 % | ≈ 36 Ω (hors tolérance) |
+
+La raison est simple : avec seulement **0,1 mm** de diélectrique entre la piste et le plan de masse, une piste de 0,3 mm est bien trop large pour 45 Ω. La même géométrie sur un prepreg plus épais aurait pu tomber juste. Le choix du stack-up et la largeur de piste doivent donc se décider ensemble.
+
+| Règle | Sur la carte | Verdict |
+| :--- | :--- | :--- |
+| Impédance 90 Ω différentiel | ≈ 67 Ω | ❌ non respectée |
+| Écart constant | 0,25 mm sur ≈ 15 mm en F.Cu ; s'élargit à 0,5 – 0,8 mm sur les courts tronçons en B.Cu | ⚠️ partiel |
+| Plan de référence | F.Cu au-dessus du plan de masse L2, B.Cu au-dessus du plan de masse L3 | ✅ masse continue des deux côtés |
+| Vias de masse aux changements de couche | 3 changements de couche par ligne, chacun avec un via de masse à **moins de 1 mm** | ✅ |
+| Appariement des longueurs | D+ ≈ 30,3 mm, D− ≈ 29,0 mm (1,3 mm d'écart) | ⚠️ acceptable en Full-Speed |
+
+### Pourquoi ça fonctionne quand même
+
+J'ai eu de la chance, mais une chance qui s'explique. En **Full-Speed**, les fronts USB durent **4 à 20 ns**, alors que la paire mesure environ 30 mm, soit environ **0,17 ns** de propagation. La ligne est **électriquement courte** : la longueur critique, vers 1/6 du temps de montée, dépasse 10 cm. Les réflexions causées par la désadaptation s'éteignent pendant le front, sans déformer le signal. Les **résistances série de 22 Ω** (R14, R15) côté MCU amortissent en plus les fronts.
+
+**En USB High-Speed (480 Mbit/s, fronts d'environ 0,5 ns), ce routage serait rédhibitoire** : la longueur critique tomberait à environ 1,5 cm.
+
+### Comment je le corrigerais (révision 2)
+
+| Géométrie sur ce stack-up (H = 0,1 mm, εr = 4,5) | Z<sub>diff</sub> calculée |
+| :--- | :--- |
+| W = 0,30 mm, S = 0,25 mm (actuel) | ≈ 67 Ω |
+| W = 0,20 mm, S = 0,25 mm | ≈ 86 Ω |
+| **W = 0,16 mm, S = 0,15 mm** | **≈ 91 Ω** |
+
+1. Créer une **classe de net `USB_90R`** avec la géométrie calculée, et router avec le **routeur de paires différentielles** de KiCad.
+2. Confirmer la géométrie avec le **calculateur d'impédance de JLCPCB** sur le stack-up exact, et commander l'**impédance contrôlée**.
+3. Garder l'écart constant jusqu'aux pastilles, limiter les changements de couche (en gardant les vias de masse associés, déjà bien faits ici) et apparier les longueurs.
 
 ## Placement et routage
 
@@ -236,7 +285,7 @@ Le routage utilise **573 segments** et **151 vias**, dont **70 vias de masse** q
 - **Stitching de masse** : les vias de masse répartis sur la carte donnent aux courants de retour un chemin court d'une couche à l'autre, notamment au voisinage des changements de couche des signaux.
 - **Séparation des domaines** : la zone de puissance (buck) est regroupée dans un coin, loin de l'IMU et du quartz.
 - **Liaisons rapides courtes** : SPI1 vers l'IMU (9 à 13 mm), lignes du quartz (6,5 et 7,5 mm), sorties moteurs (11 à 15 mm).
-- **USB** : à 12 Mbit/s (Full-Speed), les fronts sont lents et les pistes courtes, donc l'adaptation d'impédance n'est pas critique. Les 22 Ω série et le routage en paire suffisent.
+- **USB** : l'impédance de la paire **n'est pas conforme** à la norme. Le détail, et pourquoi ça fonctionne quand même, est dans la section [Paire différentielle USB](#paire-différentielle-usb--impédance-et-routage).
 - **Filtrages locaux** : ferrite sur VDDA, LDO dédié à l'IMU, RC sur la mesure VBAT.
 
 ## Schématique
