@@ -1,0 +1,42 @@
+# 
+
+# diff all bare
+
+# version
+# Betaflight / STM32F405 (F405) 2026.6.2 Nov  3 2026 / 15:13:38 (e0b7bb01b) MSP API: 1.48
+# config rev: 3a406c5
+
+board_name NICOF405
+manufacturer_id NICO
+
+# feature
+feature TELEMETRY
+feature LED_STRIP
+feature OSD
+
+# master
+set acc_calibration = 6,4,-3,1
+
+profile 0
+
+profile 1
+
+profile 2
+
+profile 3
+
+rateprofile 0
+
+rateprofile 1
+
+rateprofile 2
+
+rateprofile 3
+
+battery_profile 0
+
+battery_profile 1
+
+battery_profile 2
+
+# 
