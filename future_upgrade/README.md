@@ -14,6 +14,10 @@ Si la piste n°1 ne suffit pas, pour la révision 2 :
 - vérifier dans le manuel de référence et dans les cibles Betaflight existantes quelles combinaisons de broches, timers et flux DMA supportent le DShot bidirectionnel sur F405 ;
 - reprendre le brochage des moteurs en conséquence, en s'inspirant des cartes F405 du commerce qui le supportent.
 
+## 1 bis. Impédance de la paire USB
+
+La paire D+ / D− fait environ 67 Ω différentiels au lieu des 90 Ω ± 15 % de la norme USB 2.0 (voir [PCB](../PCB/README.md#paire-différentielle-usb--impédance-et-routage)). En révision 2 : classe de net à 90 Ω (environ W = 0,16 mm / S = 0,15 mm sur ce stack-up, à confirmer avec le calculateur JLCPCB) et impédance contrôlée à la commande.
+
 ## 2. Thermique du régulateur 5 V
 
 Le pad exposé (*exposed pad*) du **LMR33620** n'a pas de vias thermiques en dessous. Ce pad sert à la fois de masse et de principale voie d'évacuation de la chaleur. En révision 2 :
