@@ -1,0 +1,160 @@
+(footprint "SRP3212-1R5M"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "L1"
+		(at 0.11 -2.13 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "9dd76688-5d24-4446-bc59-7d7dc17f689d")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+		)
+	)
+	(property "Value" "1.5uH"
+		(at -0.06 1.87 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "4dcbddf5-d63c-481a-a515-ef16b0c686fc")
+		(effects
+			(font
+				(size 0.5 0.5)
+				(thickness 0.125)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "6880aca3-3085-4e0b-a007-6ab9c57dd155")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "08c00fbc-ad3d-4f9e-94a7-c08e25e8b02b")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -1.6 -1.25)
+		(end 1.6 1.25)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "c939359b-d29f-46d2-b6d4-cc0f3e14696a")
+	)
+	(dimension
+		(type orthogonal)
+		(layer "Dwgs.User")
+		(uuid "7d30b2b6-53ce-4ff9-86c9-c8dd36a5fa66")
+		(pts
+			(xy 1.6 1.25) (xy 1.6 -1.25)
+		)
+		(height 3.04)
+		(orientation 1)
+		(format
+			(prefix "")
+			(suffix "")
+			(units 3)
+			(units_format 0)
+			(precision 4)
+			(suppress_zeroes yes)
+		)
+		(style
+			(thickness 0.1)
+			(arrow_length 1.27)
+			(text_position_mode 0)
+			(arrow_direction outward)
+			(extension_height 0.58642)
+			(extension_offset 0.5)
+			(keep_text_aligned yes)
+		)
+		(gr_text "2,5"
+			(at 3.54 0 90)
+			(layer "Dwgs.User")
+			(uuid "7d30b2b6-53ce-4ff9-86c9-c8dd36a5fa66")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.1)
+				)
+			)
+		)
+	)
+	(dimension
+		(type orthogonal)
+		(layer "Dwgs.User")
+		(uuid "b54e1e12-9c51-4905-a5e9-df0ac2299cc7")
+		(pts
+			(xy -1.6 1.25) (xy 1.6 1.25)
+		)
+		(height 2.82)
+		(orientation 0)
+		(format
+			(prefix "")
+			(suffix "")
+			(units 3)
+			(units_format 0)
+			(precision 4)
+			(suppress_zeroes yes)
+		)
+		(style
+			(thickness 0.1)
+			(arrow_length 1.27)
+			(text_position_mode 0)
+			(arrow_direction outward)
+			(extension_height 0.58642)
+			(extension_offset 0.5)
+			(keep_text_aligned yes)
+		)
+		(gr_text "3,2"
+			(at 0 2.97 0)
+			(layer "Dwgs.User")
+			(uuid "b54e1e12-9c51-4905-a5e9-df0ac2299cc7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.1)
+				)
+			)
+		)
+	)
+	(pad "1" smd roundrect
+		(at -1.11 0 90)
+		(size 2.8 1.3)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.1923076923)
+		(uuid "d03656d1-967f-4d92-a086-021f7bce5ea1")
+	)
+	(pad "2" smd roundrect
+		(at 1.1 0 90)
+		(size 2.8 1.3)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.1923076923)
+		(uuid "a5ee1d9f-ac68-42dd-bad3-19cb9d4b52cb")
+	)
+	(embedded_fonts no)
+)
